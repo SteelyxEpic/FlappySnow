@@ -16,3 +16,4 @@ func play_sound(path:String):
 	audio.finished.connect(audio.queue_free)
 	add_child(audio)
 	audio.play()
+	return audio

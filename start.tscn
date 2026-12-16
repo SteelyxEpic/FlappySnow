@@ -1,0 +1,42 @@
+[gd_scene format=3 uid="uid://d1yl666cnbqdt"]
+
+[ext_resource type="Script" uid="uid://dgpgl7cehrdo5" path="res://start.gd" id="1_ots34"]
+
+[node name="Start" type="Node2D" unique_id=901556975]
+script = ExtResource("1_ots34")
+
+[node name="Button" type="Button" parent="." unique_id=1356487541]
+offset_left = 451.0
+offset_top = 265.0
+offset_right = 704.0
+offset_bottom = 380.0
+theme_override_font_sizes/font_size = 60
+text = "Play"
+
+[node name="Button2" type="Button" parent="." unique_id=221472388]
+offset_left = 451.0
+offset_top = 434.0
+offset_right = 704.0
+offset_bottom = 549.0
+theme_override_font_sizes/font_size = 60
+text = "Quit"
+
+[node name="RichTextLabel" type="RichTextLabel" parent="." unique_id=1317429386]
+offset_left = 348.0
+offset_top = 93.0
+offset_right = 793.0
+offset_bottom = 224.0
+theme_override_font_sizes/normal_font_size = 70
+text = "Flappy Snow"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="RichTextLabel2" type="RichTextLabel" parent="." unique_id=1817819480]
+offset_left = 709.0
+offset_top = 515.0
+offset_right = 1154.0
+offset_bottom = 646.0
+theme_override_font_sizes/normal_font_size = 20
+text = "Didn't had time to make good UI, need sleep ~_~ sorry"
+horizontal_alignment = 1
+vertical_alignment = 1
