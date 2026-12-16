@@ -1,0 +1,152 @@
+[gd_scene format=3 uid="uid://dvll27y2vsd52"]
+
+[ext_resource type="Script" uid="uid://dv3pa7m6nwxm5" path="res://main.gd" id="1_ig7tw"]
+[ext_resource type="Script" uid="uid://cvbg4cx7nl6gi" path="res://bird.gd" id="2_h2yge"]
+[ext_resource type="Texture2D" uid="uid://d314ko0kjveb3" path="res://cloud1.png" id="3_lquwl"]
+[ext_resource type="Texture2D" uid="uid://c28osukkobugj" path="res://town.png" id="4_1bvp3"]
+[ext_resource type="Texture2D" uid="uid://bow3gsbqjkcnr" path="res://bird0000.png" id="5_lquwl"]
+[ext_resource type="Texture2D" uid="uid://dp5lno3aoqr6v" path="res://bird0001.png" id="6_kek77"]
+[ext_resource type="Texture2D" uid="uid://h5a51v88uc8i" path="res://bird0002.png" id="7_4c57u"]
+[ext_resource type="Texture2D" uid="uid://cvg8d6r4ptl7k" path="res://bird0003.png" id="8_efxa6"]
+[ext_resource type="Texture2D" uid="uid://xpmwsq72s8rc" path="res://bird0004.png" id="9_dg77c"]
+[ext_resource type="Texture2D" uid="uid://iup3oybn1q2s" path="res://birdidle.png" id="10_4c57u"]
+[ext_resource type="AudioStream" uid="uid://18cbf8fqvmfv" path="res://bfcmusic-christmas-family-638978.mp3" id="11_efxa6"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_4kxuq"]
+size = Vector2(76.486465, 39.798584)
+
+[sub_resource type="Animation" id="Animation_ycdy4"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:texture")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [ExtResource("5_lquwl")]
+}
+
+[sub_resource type="Animation" id="Animation_w48qg"]
+resource_name = "fly"
+length = 0.39999999999999997
+loop_mode = 2
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:texture")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.1, 0.2, 0.3, 0.4),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1),
+"update": 1,
+"values": [ExtResource("5_lquwl"), ExtResource("6_kek77"), ExtResource("7_4c57u"), ExtResource("8_efxa6"), ExtResource("9_dg77c")]
+}
+
+[sub_resource type="Animation" id="Animation_efxa6"]
+resource_name = "idle"
+length = 0.39999999999999997
+loop_mode = 1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:texture")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.2),
+"transitions": PackedFloat32Array(1, 1),
+"update": 1,
+"values": [ExtResource("5_lquwl"), ExtResource("10_4c57u")]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_vivmo"]
+_data = {
+&"RESET": SubResource("Animation_ycdy4"),
+&"fly": SubResource("Animation_w48qg"),
+&"idle": SubResource("Animation_efxa6")
+}
+
+[node name="main" type="Node2D" unique_id=2004313532]
+script = ExtResource("1_ig7tw")
+timebetween = 3.0
+
+[node name="ColorRect" type="ColorRect" parent="." unique_id=1236477286]
+offset_left = -6.0
+offset_top = -15.0
+offset_right = 1180.0
+offset_bottom = 668.0
+color = Color(0.67917246, 0.4905098, 0.9999953, 1)
+
+[node name="Parallax2D" type="Parallax2D" parent="." unique_id=800170891]
+scroll_offset = Vector2(-907.665, -374)
+repeat_size = Vector2(913.665, 0)
+autoscroll = Vector2(20, 0)
+repeat_times = 100
+
+[node name="TextureRect" type="TextureRect" parent="Parallax2D" unique_id=963978609]
+offset_right = 40.0
+offset_bottom = 40.0
+texture = ExtResource("4_1bvp3")
+
+[node name="Parallax2D2" type="Parallax2D" parent="." unique_id=1634224759]
+scroll_offset = Vector2(-907.665, -374)
+repeat_size = Vector2(913.665, 0)
+autoscroll = Vector2(40, 0)
+repeat_times = 100
+
+[node name="TextureRect" type="TextureRect" parent="Parallax2D2" unique_id=1363502098]
+offset_right = 40.0
+offset_bottom = 40.0
+texture = ExtResource("3_lquwl")
+
+[node name="Timer" type="Timer" parent="." unique_id=1108996391]
+autostart = true
+
+[node name="bird" type="CharacterBody2D" parent="." unique_id=1870604372]
+position = Vector2(190, 230)
+script = ExtResource("2_h2yge")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="bird" unique_id=1806073099]
+shape = SubResource("RectangleShape2D_4kxuq")
+
+[node name="Bird" type="TextureRect" parent="bird" unique_id=657683417]
+offset_left = -107.0
+offset_top = -139.0
+offset_right = 149.0
+offset_bottom = 117.0
+texture = ExtResource("5_lquwl")
+expand_mode = 1
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="bird/Bird" unique_id=49013367]
+libraries/ = SubResource("AnimationLibrary_vivmo")
+
+[node name="Area2D" type="Area2D" parent="bird" unique_id=1958802800]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="bird/Area2D" unique_id=1602156211]
+position = Vector2(-1.105896, -0.33566284)
+rotation = -0.30558565
+scale = Vector2(0.9999999, 0.9999999)
+shape = SubResource("RectangleShape2D_4kxuq")
+
+[node name="AudioStreamPlayer2D" type="AudioStreamPlayer2D" parent="." unique_id=1756748033]
+stream = ExtResource("11_efxa6")
+volume_db = -18.22
+autoplay = true
+parameters/looping = true
+
+[node name="points" type="RichTextLabel" parent="." unique_id=649560725]
+offset_left = 957.0
+offset_top = 8.0
+offset_right = 1118.0
+offset_bottom = 66.0
+theme_override_font_sizes/normal_font_size = 40
+text = "0"
+horizontal_alignment = 2
+vertical_alignment = 1
+
+[connection signal="area_entered" from="bird/Area2D" to="bird" method="collided"]

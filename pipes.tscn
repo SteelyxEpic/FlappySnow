@@ -1,0 +1,118 @@
+[gd_scene format=3 uid="uid://dal8p0ifuvmmr"]
+
+[ext_resource type="Script" uid="uid://dmxjhjece8ntu" path="res://pipes.gd" id="1_og227"]
+[ext_resource type="Texture2D" uid="uid://dv1sk2lffj3ra" path="res://pipe1.png" id="2_og227"]
+[ext_resource type="Texture2D" uid="uid://bs15rdodisbs2" path="res://pipe2.png" id="3_l4tgv"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_4kxuq"]
+size = Vector2(193, 396)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_l4tgv"]
+size = Vector2(193, 391)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_h2yge"]
+size = Vector2(51, 630)
+
+[sub_resource type="Animation" id="Animation_nq3k0"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("bottom:texture")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [ExtResource("2_og227")]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("top:texture")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [ExtResource("2_og227")]
+}
+
+[sub_resource type="Animation" id="Animation_3y2w3"]
+resource_name = "idle"
+length = 0.39999999999999997
+loop_mode = 1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("bottom:texture")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.2),
+"transitions": PackedFloat32Array(1, 1),
+"update": 1,
+"values": [ExtResource("2_og227"), ExtResource("3_l4tgv")]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("top:texture")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.2),
+"transitions": PackedFloat32Array(1, 1),
+"update": 1,
+"values": [ExtResource("3_l4tgv"), ExtResource("2_og227")]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_tudpm"]
+_data = {
+&"RESET": SubResource("Animation_nq3k0"),
+&"idle": SubResource("Animation_3y2w3")
+}
+
+[node name="Pipes" type="Node2D" unique_id=2135667365]
+script = ExtResource("1_og227")
+
+[node name="top" type="TextureRect" parent="." unique_id=2131624525]
+offset_left = -92.0
+offset_top = -729.0
+offset_right = 85.0
+offset_bottom = -311.0
+texture = ExtResource("2_og227")
+expand_mode = 1
+flip_v = true
+
+[node name="Area2D" type="Area2D" parent="top" unique_id=223421724]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="top/Area2D" unique_id=2129805814]
+position = Vector2(94.5, 194)
+shape = SubResource("RectangleShape2D_4kxuq")
+
+[node name="bottom" type="TextureRect" parent="." unique_id=647792549]
+offset_left = -92.0
+offset_top = 8.0
+offset_right = 85.0
+offset_bottom = 426.0
+texture = ExtResource("2_og227")
+expand_mode = 1
+
+[node name="Area2D" type="Area2D" parent="bottom" unique_id=326220191]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="bottom/Area2D" unique_id=1206307329]
+position = Vector2(94.5, 220.5)
+shape = SubResource("RectangleShape2D_l4tgv")
+
+[node name="crossed" type="Area2D" parent="." unique_id=250834149]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="crossed" unique_id=551537055]
+position = Vector2(76, -5)
+shape = SubResource("RectangleShape2D_h2yge")
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=1420332028]
+libraries/ = SubResource("AnimationLibrary_tudpm")
+autoplay = &"idle"
