@@ -32,7 +32,7 @@ tracks/0/keys = {
 
 [sub_resource type="Animation" id="Animation_w48qg"]
 resource_name = "fly"
-length = 0.39999999999999997
+length = 0.4
 loop_mode = 2
 tracks/0/type = "value"
 tracks/0/imported = false
@@ -49,7 +49,7 @@ tracks/0/keys = {
 
 [sub_resource type="Animation" id="Animation_efxa6"]
 resource_name = "idle"
-length = 0.39999999999999997
+length = 0.4
 loop_mode = 1
 tracks/0/type = "value"
 tracks/0/imported = false
@@ -70,6 +70,9 @@ _data = {
 &"fly": SubResource("Animation_w48qg"),
 &"idle": SubResource("Animation_efxa6")
 }
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_efxa6"]
+size = Vector2(1167.5, 391)
 
 [node name="main" type="Node2D" unique_id=2004313532]
 script = ExtResource("1_ig7tw")
@@ -217,5 +220,17 @@ offset_top = 118.0
 offset_right = 442.0
 offset_bottom = 167.0
 text = "YESSSS"
+
+[node name="Area2D" type="Area2D" parent="." unique_id=1081835977]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D" unique_id=962738603]
+position = Vector2(579.25, 847)
+shape = SubResource("RectangleShape2D_efxa6")
+
+[node name="Area2D2" type="Area2D" parent="." unique_id=1492285715]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D2" unique_id=1212155734]
+position = Vector2(593, -198)
+shape = SubResource("RectangleShape2D_efxa6")
 
 [connection signal="area_entered" from="bird/Area2D" to="bird" method="collided"]
